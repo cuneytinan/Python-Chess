@@ -1,0 +1,5 @@
+# l1.py and l2.py hold raw ESC bytes and are measured in bytes: keep them exact on every OS
+*.py -text
+*.cjs -text
+*.txt text eol=lf
+*.sh text eol=lf
