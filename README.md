@@ -7,8 +7,8 @@ Every move FIDE allows, no move it forbids, and the same screen, byte for byte, 
 
 | Version | Rules | Python | JavaScript, terminal | Rust |
 |---|---|---|---|---|
-| **L1** | all moves, check, castling, en passant, promotion to any piece, mate, stalemate | **974 B** | 1191 B | 1797 B |
-| **L2** (noblocked) | L1 + fivefold repetition, 75-move rule, dead position by material | **1213 B** | 1439 B | 2217 B |
+| **L1** | all moves, check, castling, en passant, promotion to any piece, mate, stalemate | **974 B** | 1191 B | 1782 B |
+| **L2** (noblocked) | L1 + fivefold repetition, 75-move rule, dead position by material | **1213 B** | 1439 B | 2202 B |
 
 All three columns are whole programs with the same screen, measured with `wc -c`. L2 is [FideLite](https://github.com/cuneytinan/FideLite) L2 without its blocked-position detector.
 
@@ -68,8 +68,8 @@ FIDE'nin izin verdiği her hamle var, yasakladığı hiçbiri yok; ekran FideLit
 
 | Sürüm | Kurallar | Python | JavaScript, terminal | Rust |
 |---|---|---|---|---|
-| **L1** | bütün hamleler, şah, rok, geçerken alma, her taşa terfi, mat, pat | **974 B** | 1191 B | 1797 B |
-| **L2** (noblocked) | L1 + beşli tekrar, 75 hamle kuralı, malzemeye göre ölü pozisyon | **1213 B** | 1439 B | 2217 B |
+| **L1** | bütün hamleler, şah, rok, geçerken alma, her taşa terfi, mat, pat | **974 B** | 1191 B | 1782 B |
+| **L2** (noblocked) | L1 + beşli tekrar, 75 hamle kuralı, malzemeye göre ölü pozisyon | **1213 B** | 1439 B | 2202 B |
 
 Üç sütun da aynı ekranı basan tam programdır, `wc -c` ile ölçüldü. L2, [FideLite](https://github.com/cuneytinan/FideLite) L2'nin kilitli pozisyon dedektörü olmayan hâlidir.
 
