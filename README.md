@@ -3,14 +3,14 @@
 *[Türkçe ↓](#türkçe)*
 
 **Chess with the full rules of movement in golfed Python: FideLite L1 in 974 bytes, L2 in 1213.**
-Every move FIDE allows, no move it forbids, and the same screen, byte for byte, as the FideLite JavaScript arbiter.
+Every move FIDE allows, no move it forbids, and the same screen, byte for byte, as the JavaScript programs in `test/ref/`.
 
 | Version | Rules | Python | JavaScript, terminal | Rust |
 |---|---|---|---|---|
 | **L1** | all moves, check, castling, en passant, promotion to any piece, mate, stalemate | **974 B** | 1191 B | 1782 B |
-| **L2** (noblocked) | L1 + fivefold repetition, 75-move rule, dead position by material | **1213 B** | 1439 B | 2202 B |
+| **L2** (noblocked) | L1 + threefold repetition, 50-move rule, insufficient material | **1213 B** | 1438 B | 2201 B |
 
-All three columns are whole programs with the same screen, measured with `wc -c`. L2 is [FideLite](https://github.com/cuneytinan/FideLite) L2 without its blocked-position detector.
+All three columns are whole programs with the same screen, measured with `wc -c`. L2 is [FideLite](https://github.com/cuneytinan/FideLite) L2 without its blocked-position detector, and it ends at the third repetition (`3R`) and after 50 moves (`50`) instead of `5R` and `75`. FIDE lets a player claim these two draws; there are no claims here, so the program ends the game itself. `IM` means insufficient material: only kings, one knight, or bishops all on one square colour.
 
 **Quick start:** `python3 l2.py`, then type `e2e4` and press Enter. Promotion: `e7e8n` (`r`, `b`, `n`; anything else is a queen). Needs Python 3.12 or newer, no packages. An illegal or unreadable line is ignored. Ctrl-D ends the program with an `EOFError` message.
 
@@ -53,7 +53,7 @@ abcdefgh0 8rnbqkbnr8 7pppppppp7 6--------6 ... 1RNBQKBNR1 0abcdefgh
 | 284 edge positions, every legal move and what follows it | 284/284 for both |
 | perft, six chessprogramming.org positions, depth 3 or 4 | 6/6 for both |
 | targeted games, compared with the JavaScript screens | 28/28 for both |
-| random games, L2 | 40/40: 27 DP, 4 `75`, 4 `W#`, 2 `B#`, 3 SM |
+| random games, L2 | 40/40: 27 `IM`, 4 `SM`, 3 `B#`, 3 `W#`, 2 `3R`, 1 `50` |
 | random games, L1 | 14/14: 2 mates, 2 stalemates, 10 cut off |
 | typed texts that are not a square, 4701 of them, in 60 positions | none accepted, for both |
 
@@ -64,14 +64,14 @@ One known difference: the JavaScript builds with typed moves take some texts tha
 # Türkçe
 
 **Golflenmiş Python ile hareket kuralları tam satranç: FideLite L1 974 bayt, L2 1213 bayt.**
-FIDE'nin izin verdiği her hamle var, yasakladığı hiçbiri yok; ekran FideLite'ın JavaScript hakemiyle bayt bayt aynı.
+FIDE'nin izin verdiği her hamle var, yasakladığı hiçbiri yok; ekran `test/ref/` içindeki JavaScript programlarıyla bayt bayt aynı.
 
 | Sürüm | Kurallar | Python | JavaScript, terminal | Rust |
 |---|---|---|---|---|
 | **L1** | bütün hamleler, şah, rok, geçerken alma, her taşa terfi, mat, pat | **974 B** | 1191 B | 1782 B |
-| **L2** (noblocked) | L1 + beşli tekrar, 75 hamle kuralı, malzemeye göre ölü pozisyon | **1213 B** | 1439 B | 2202 B |
+| **L2** (noblocked) | L1 + üçlü tekrar, 50 hamle kuralı, yetersiz malzeme | **1213 B** | 1438 B | 2201 B |
 
-Üç sütun da aynı ekranı basan tam programdır, `wc -c` ile ölçüldü. L2, [FideLite](https://github.com/cuneytinan/FideLite) L2'nin kilitli pozisyon dedektörü olmayan hâlidir.
+Üç sütun da aynı ekranı basan tam programdır, `wc -c` ile ölçüldü. L2, [FideLite](https://github.com/cuneytinan/FideLite) L2'nin kilitli pozisyon dedektörü olmayan hâlidir ve oyunu `5R` ile `75` yerine üçüncü tekrarda (`3R`) ve 50 hamlede (`50`) bitirir. FIDE'de bu iki beraberliği oyuncu talep eder; burada talep yok, oyunu program bitirir. `IM` yetersiz malzemedir: yalnız şahlar, tek at ya da hepsi aynı renk karede filler.
 
 **Başlangıç:** `python3 l2.py`, sonra `e2e4` yazıp Enter. Terfi: `e7e8n` (`r`, `b`, `n`; başka her şey vezir). Python 3.12 ya da yenisi gerekir, paket gerekmez. Yasa dışı ya da okunamayan satır yok sayılır. Ctrl-D programı `EOFError` mesajıyla bitirir.
 
@@ -114,7 +114,7 @@ abcdefgh0 8rnbqkbnr8 7pppppppp7 6--------6 ... 1RNBQKBNR1 0abcdefgh
 | 284 kenar pozisyonu, her yasal hamle ve sonrası | ikisinde de 284/284 |
 | perft, chessprogramming.org'dan altı pozisyon, derinlik 3 ya da 4 | ikisinde de 6/6 |
 | hedefli oyunlar, JavaScript ekranlarıyla karşılaştırma | ikisinde de 28/28 |
-| rastgele oyunlar, L2 | 40/40: 27 DP, 4 `75`, 4 `W#`, 2 `B#`, 3 SM |
+| rastgele oyunlar, L2 | 40/40: 27 `IM`, 4 `SM`, 3 `B#`, 3 `W#`, 2 `3R`, 1 `50` |
 | rastgele oyunlar, L1 | 14/14: 2 mat, 2 pat, 10 yarıda kesilen |
 | kare olmayan 4701 yazı, 60 pozisyonda | ikisi de hiçbirini kabul etmedi |
 
